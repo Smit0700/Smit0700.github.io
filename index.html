@@ -635,15 +635,26 @@ footer {
 }
 @media (max-width: 700px) {
   .nav-links { display: none; }
+  /* Hero: stop centering vertically on mobile — it creates massive gaps */
+  .hero {
+    min-height: auto;
+    padding-top: 90px;
+    padding-bottom: 60px;
+    justify-content: flex-start;
+  }
+  .hero-name { font-size: clamp(3rem, 18vw, 5rem); }
   .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .tl-item { grid-template-columns: 1fr; gap: 0.6rem; }
   .skills-grid { grid-template-columns: 1fr; }
-  .certs-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: 1fr 1fr; }
   .edu-block { grid-template-columns: 1fr; }
   .edu-icon-box { display: none; }
 }
 @media (max-width: 480px) {
-  .stats { grid-template-columns: 1fr; }
+  .hero { padding-top: 80px; padding-bottom: 48px; }
+  .hero-name { font-size: clamp(2.75rem, 20vw, 4.5rem); }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .certs-grid { grid-template-columns: 1fr; }
   .lang-row { flex-direction: column; }
 }
 </style>
